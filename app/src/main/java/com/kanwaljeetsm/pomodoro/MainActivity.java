@@ -255,10 +255,13 @@ public class MainActivity extends AppCompatActivity {
         if (isDark) {
             menu.findItem(R.id.iconScreenAwake).setIcon(getDrawable(R.drawable.outline_wb_twilight_2_24));
             menu.findItem(R.id.iconActivityHistory).setIcon(getDrawable(R.drawable.baseline_history_24_white));
+            menu.findItem(R.id.iconNewTask).setIcon(getDrawable(R.drawable.outline_add_24_white));
         }
         else {
             menu.findItem(R.id.iconScreenAwake).setIcon(getDrawable(R.drawable.outline_wb_twilight_2_24_black));
             menu.findItem(R.id.iconActivityHistory).setIcon(getDrawable(R.drawable.baseline_history_24));
+            menu.findItem(R.id.iconNewTask).setIcon(getDrawable(R.drawable.outline_add_24));
+
         }
         return true;
     }
@@ -270,6 +273,13 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             return true;
         }
+
+        if(item.getItemId() == R.id.iconNewTask) {
+            Intent intent = new Intent(MainActivity.this, Tasks.class);
+            startActivity(intent);
+            return true;
+        }
+
 
         if (item.getItemId() == R.id.iconScreenAwake && main.getKeepScreenOn()) {
             main.setKeepScreenOn(false);

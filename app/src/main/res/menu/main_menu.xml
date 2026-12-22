@@ -18,4 +18,12 @@
         android:iconTint="@color/blue"
         app:showAsAction="always"/>
 
+    <item
+        android:id="@+id/iconNewTask"
+        android:icon="@drawable/outline_add_24"
+        android:title="Add Tasks"
+        android:titleCondensed="Tasks"
+        android:iconTint="@color/blue"
+        app:showAsAction="always"/>
+
 </menu>
