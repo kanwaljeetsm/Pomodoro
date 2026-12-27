@@ -39,12 +39,15 @@ public class TimerService extends Service {
     private static final int NOTIFICATION_ID = 1;
 
     private CountDownTimer countDownTimer;
-    private final long WORK_TIME = 25 * 60000;
-    private final long BREAK_TIME = 5 * 60000;
+    private final long WORK_TIME = 1 * 60000;
+    private final long BREAK_TIME = 1 * 60000;
 
     private long timeLeftInMillis = WORK_TIME;
     private String currentTimerType = TIMER_TYPE_WORK;
     private String sessionName = "";
+    private String taskId = "";
+    private String taskTitle = "";
+    private String taskColor = "";
     private boolean isTimerRunning = false;
     private MediaPlayer mediaPlayerSession, mediaPlayerBreak;
 
@@ -56,6 +59,9 @@ public class TimerService extends Service {
             switch (action) {
                 case "START_WORK":
                     sessionName = intent.getStringExtra("SESSION_NAME");
+                    taskId = intent.getStringExtra("TASK_ID");
+                    taskTitle = intent.getStringExtra("TASK_TITLE");
+                    taskColor = intent.getStringExtra("TASK_COLOR");
                     startWorkTimer();
                     break;
                 case "STOP_SERVICE":
@@ -159,6 +165,11 @@ public class TimerService extends Service {
                 historyData.setNotes(getString(R.string.strDefault));
             } else {
                 historyData.setNotes(sessionName);
+            }
+            if (taskId != null && !taskId.isEmpty()) {
+                historyData.setTaskId(taskId);
+                historyData.setTaskTitle(taskTitle);
+                historyData.setTaskColor(taskColor);
             }
             HistoryStorage.saveHistory(this, historyData);
         }

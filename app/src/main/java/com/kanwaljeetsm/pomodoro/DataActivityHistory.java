@@ -9,6 +9,33 @@ public class DataActivityHistory {
     private LocalDate activityDate;
     private LocalTime startTime, endTime;
     private String notes, txtNotes;
+    private String taskId;
+    private String taskTitle;
+    private String taskColor;
+
+    public String getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(String taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getTaskTitle() {
+        return taskTitle;
+    }
+
+    public void setTaskTitle(String taskTitle) {
+        this.taskTitle = taskTitle;
+    }
+
+    public String getTaskColor() {
+        return taskColor;
+    }
+
+    public void setTaskColor(String taskColor) {
+        this.taskColor = taskColor;
+    }
 
 
     public LocalDate getActivityDate() {
