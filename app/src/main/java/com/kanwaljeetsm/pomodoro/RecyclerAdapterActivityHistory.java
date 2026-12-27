@@ -2,6 +2,7 @@ package com.kanwaljeetsm.pomodoro;
 
 
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -72,6 +73,22 @@ public class RecyclerAdapterActivityHistory extends RecyclerView.Adapter<Recycle
             holder.txtNotes.setText(item.getNotes());
             holder.edtNotes.setText(item.getTxtNotes());
 
+            if (item.getTaskTitle() != null && !item.getTaskTitle().isEmpty()) {
+                holder.txtTaskTag.setText(item.getTaskTitle());
+                holder.txtTaskTag.setVisibility(View.VISIBLE);
+                int tagColor = Color.parseColor("#2196F3");
+                try {
+                    if (item.getTaskColor() != null && !item.getTaskColor().isEmpty()) {
+                        tagColor = Color.parseColor(item.getTaskColor());
+                    }
+                } catch (Exception e) {
+                    tagColor = Color.parseColor("#2196F3");
+                }
+                holder.txtTaskTag.getBackground().setTint(tagColor);
+            } else {
+                holder.txtTaskTag.setVisibility(View.GONE);
+            }
+
             try {
             if(!(String.valueOf(lstActivityDate.get(position)).equals(String.valueOf(lstActivityDate.get(position-1))))) {
                 holder.txtDivDate.setText(lstActivityDate.get(position).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")).toString());
@@ -109,7 +126,7 @@ public class RecyclerAdapterActivityHistory extends RecyclerView.Adapter<Recycle
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        TextView txtDate, txtStartTime, txtEndTime, txtNotes, txtDivDate;
+        TextView txtDate, txtStartTime, txtEndTime, txtNotes, txtDivDate, txtTaskTag;
         LinearLayout llNotesHeader, llDivDate;
         EditText edtNotes;
         Button btnNotesSave;
@@ -123,6 +140,7 @@ public class RecyclerAdapterActivityHistory extends RecyclerView.Adapter<Recycle
             txtStartTime = itemView.findViewById(R.id.txtStartTime);
             txtEndTime = itemView.findViewById(R.id.txtEndTime);
             txtNotes = itemView.findViewById(R.id.txtNotes);
+            txtTaskTag = itemView.findViewById(R.id.txtTaskTag);
             llNotesHeader = itemView.findViewById(R.id.llNotesHeader);
             edtNotes = itemView.findViewById(R.id.edtNotes);
             btnNotesSave = itemView.findViewById(R.id.btnNotesSave);

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtDialogHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Create New Task"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/lblTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Title *"
+            android:textColor="@color/blue"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtTaskTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/rounded_multiline_box"
+            android:hint="Enter task title"
+            android:inputType="textCapSentences"
+            android:maxLength="40"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/lblDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Description"
+            android:textColor="@color/blue"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtTaskDescription"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/rounded_multiline_box"
+            android:gravity="top|start"
+            android:hint="Enter task description"
+            android:inputType="textMultiLine"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblStartDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Start Date"
+                    android:textColor="@color/blue"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnStartDate"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/rounded"
+                    android:backgroundTint="#E3F2FD"
+                    android:text="01/01/2025"
+                    android:textAllCaps="false"
+                    android:textColor="@color/black" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblEndDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Expected End Date"
+                    android:textColor="@color/blue"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnEndDate"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/rounded"
+                    android:backgroundTint="#E3F2FD"
+                    android:text="07/01/2025"
+                    android:textAllCaps="false"
+                    android:textColor="@color/black" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/lblStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Status"
+            android:textColor="@color/blue"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbInProgress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="In Progress"
+                android:textColor="@color/black" />
+
+            <RadioButton
+                android:id="@+id/rbCompleted"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Completed"
+                android:textColor="@color/black" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/lblColor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Color Code"
+            android:textColor="@color/blue"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llColorPalette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!-- 8 Color circles with checkmarks -->
+            <FrameLayout android:id="@+id/colorBlue" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorBlueBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkBlue" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorGreen" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorGreenBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkGreen" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorRed" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorRedBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkRed" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorOrange" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorOrangeBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkOrange" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorPurple" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorPurpleBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkPurple" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorTeal" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorTealBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkTeal" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorPink" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorPinkBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkPink" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+
+            <FrameLayout android:id="@+id/colorGrey" android:layout_width="34dp" android:layout_height="34dp" android:layout_margin="3dp">
+                <View android:id="@+id/colorGreyBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:id="@+id/checkGrey" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" app:tint="@color/white" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCancelTask"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:textColor="#757575" />
+
+            <Button
+                android:id="@+id/btnSaveTask"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/blue"
+                android:text="Save"
+                android:textColor="@color/white" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

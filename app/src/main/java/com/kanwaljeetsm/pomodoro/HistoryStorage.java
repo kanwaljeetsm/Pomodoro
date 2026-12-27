@@ -50,6 +50,56 @@ public class HistoryStorage {
         }
     }
 
+    public static void linkSessionsToTask(Context context, List<Integer> sessionIndices, Task task) {
+        List<DataActivityHistory> historyList = loadHistory(context);
+        for (int i = 0; i < historyList.size(); i++) {
+            DataActivityHistory item = historyList.get(i);
+            if (sessionIndices.contains(i)) {
+                item.setTaskId(task != null ? task.getId() : null);
+                item.setTaskTitle(task != null ? task.getTitle() : null);
+                item.setTaskColor(task != null ? task.getColorCode() : null);
+            } else if (task != null && task.getId().equals(item.getTaskId())) {
+                item.setTaskId(null);
+                item.setTaskTitle(null);
+                item.setTaskColor(null);
+            }
+        }
+        saveHistoryList(context, historyList);
+    }
+
+    public static void syncTaskUpdates(Context context, Task task) {
+        if (task == null || task.getId() == null) return;
+        List<DataActivityHistory> historyList = loadHistory(context);
+        boolean changed = false;
+        for (DataActivityHistory item : historyList) {
+            if (task.getId().equals(item.getTaskId())) {
+                item.setTaskTitle(task.getTitle());
+                item.setTaskColor(task.getColorCode());
+                changed = true;
+            }
+        }
+        if (changed) {
+            saveHistoryList(context, historyList);
+        }
+    }
+
+    public static void removeTaskLinks(Context context, String taskId) {
+        if (taskId == null || taskId.isEmpty()) return;
+        List<DataActivityHistory> historyList = loadHistory(context);
+        boolean changed = false;
+        for (DataActivityHistory item : historyList) {
+            if (taskId.equals(item.getTaskId())) {
+                item.setTaskId(null);
+                item.setTaskTitle(null);
+                item.setTaskColor(null);
+                changed = true;
+            }
+        }
+        if (changed) {
+            saveHistoryList(context, historyList);
+        }
+    }
+
     private static void saveHistoryList(Context context, List<DataActivityHistory> historyList) {
         String json = gson.toJson(historyList);
         try (FileOutputStream fos = context.openFileOutput(FILE_NAME, Context.MODE_PRIVATE)) {

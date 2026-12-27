@@ -68,4 +68,26 @@ public class ActivityHistory extends AppCompatActivity {
             recyclerActivityHistory.setVisibility(View.GONE);
         }
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            historyList = HistoryStorage.loadHistory(this);
+            lstActivityDate.clear();
+            lstStartTime.clear();
+            lstEndTime.clear();
+            lstNotes.clear();
+            lstTxtNotes.clear();
+            recyclerAdapterActivityHistory = new RecyclerAdapterActivityHistory(this, lstActivityDate, lstStartTime, lstEndTime, lstNotes, historyList, lstTxtNotes);
+            recyclerActivityHistory.setAdapter(recyclerAdapterActivityHistory);
+            if (recyclerAdapterActivityHistory.getItemCount() == 0) {
+                txtEmpty.setVisibility(View.VISIBLE);
+                recyclerActivityHistory.setVisibility(View.GONE);
+            } else {
+                txtEmpty.setVisibility(View.GONE);
+                recyclerActivityHistory.setVisibility(View.VISIBLE);
+            }
+        }
+    }
 }

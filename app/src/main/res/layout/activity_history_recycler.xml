@@ -65,6 +65,21 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/txtTaskTag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:background="@drawable/rounded_tag"
+                    android:backgroundTint="#2196F3"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:text="Task Title"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
                     android:id="@+id/txtNotes"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
